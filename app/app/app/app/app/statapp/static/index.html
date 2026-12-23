@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Распорядок и привычки</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen">
+  <div class="max-w-5xl mx-auto px-4 py-6">
+
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-6">
+      <h1 class="text-2xl font-bold tracking-tight">📅 Распорядок и привычки</h1>
+      <div id="energy-mode" class="flex gap-2">
+        <button data-mode="max" class="energy-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Максимум</button>
+        <button data-mode="normal" class="energy-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">Норма</button>
+        <button data-mode="zero" class="energy-btn px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm">На нуле</button>
+      </div>
+    </header>
+
+    <div id="zero-banner" class="hidden mb-4 p-4 rounded-xl bg-amber-900/40 border border-amber-700 flex flex-col sm:flex-row sm:items-center gap-3">
+      <p class="text-amber-200 text-sm flex-1">Режим «На нуле»: тяжёлые задачи приглушены.</p>
+      <button id="btn-move-hard" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-sm font-medium">
+        Перенести сложные дела на завтра
+      </button>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+      <section class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+        <h2 class="text-lg font-semibold mb-4">🗓 Задачи на сегодня</h2>
+
+        <form id="task-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+          <input name="time" type="time" class="sm:col-span-3 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <input name="title" type="text" required placeholder="Название задачи" class="sm:col-span-6 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <select name="difficulty" class="sm:col-span-2 bg-slate-800 border border-slate-700 rounded-lg px-2 py-2 text-sm">
+            <option value="1">1 · Легко</option>
+            <option value="2">2 · Средне</option>
+            <option value="3">3 · Тяжело</option>
+          </select>
+          <button type="submit" class="sm:col-span-1 bg-indigo-600 hover:bg-indigo-500 rounded-lg px-3 py-2 text-sm font-medium">+</button>
+        </form>
+
+        <ul id="task-list" class="space-y-2"></ul>
+        <p id="tasks-empty" class="text-slate-500 text-sm hidden">На сегодня задач нет.</p>
+      </section>
+
+      <section class="bg-slate-900 rounded-2xl p-5 border border-slate-800">
+        <h2 class="text-lg font-semibold mb-4">🔥 Новые привычки</h2>
+
+        <form id="habit-form" class="flex gap-2 mb-4">
+          <input name="name" type="text" required placeholder="Например: 10 минут медитации" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <button type="submit" class="bg-indigo-600 hover:bg-indigo-500 rounded-lg px-4 py-2 text-sm font-medium">+</button>
+        </form>
+
+        <ul id="habit-list" class="space-y-2"></ul>
+        <p id="habits-empty" class="text-slate-500 text-sm hidden">Привычек пока нет.</p>
+      </section>
+
+      <section class="bg-slate-900 rounded-2xl p-5 border border-slate-800 lg:col-span-2">
+        <h2 class="text-lg font-semibold mb-4">♻️ Замещение вредных привычек</h2>
+        <p class="text-slate-400 text-sm mb-4">Формула: <span class="text-slate-200">Триггер → Вредная привычка → Полезная замена</span></p>
+
+        <form id="rep-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2 mb-4">
+          <input name="trigger" type="text" required placeholder="Триггер (стресс)" class="sm:col-span-3 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <input name="bad_habit" type="text" required placeholder="Вредная привычка (сигарета)" class="sm:col-span-3 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <input name="good_action" type="text" required placeholder="Замена (стакан воды)" class="sm:col-span-4 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm" />
+          <button type="submit" class="sm:col-span-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg px-4 py-2 text-sm font-medium">Добавить</button>
+        </form>
+
+        <div id="rep-list" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+        <p id="reps-empty" class="text-slate-500 text-sm hidden">Карточек замещения пока нет.</p>
+      </section>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
