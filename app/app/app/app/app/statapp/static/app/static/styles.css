@@ -1,0 +1,30 @@
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+
+.energy-btn.active {
+  background-color: #4f46e5;
+  color: #fff;
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, .35);
+}
+
+.task-row {
+  transition: opacity .25s ease, transform .2s ease;
+}
+.task-row.dimmed {
+  opacity: 0.35;
+  filter: grayscale(0.6);
+}
+.task-row.completed .task-title {
+  text-decoration: line-through;
+  color: #64748b;
+}
+
+.habit-card.done {
+  border-color: #10b981;
+  background-color: rgba(16, 185, 129, .08);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: none; }
+}
+.fade-in { animation: fadeIn .2s ease-out; }
